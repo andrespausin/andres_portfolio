@@ -22,6 +22,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Nexus usa la tipografía del sistema. Sin esto, en el runner sale DejaVu en lugar de una grotesca.
+      - name: Usar Inter como tipografía del sistema
+        run: |
+          sudo apt-get install -y fonts-inter
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="same"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>
+            <alias binding="same"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-cache -f
+          fc-match sans-serif
       - run: npm run capturas
       - name: Publicar si algo cambió
         run: |
