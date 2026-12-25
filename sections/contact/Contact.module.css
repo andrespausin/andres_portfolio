@@ -1,0 +1,44 @@
+.contact {
+  position: relative;
+  z-index: 3;
+  padding: clamp(64px, 8vw, 116px) var(--gutter);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.title {
+  max-width: 12em;
+  font-size: clamp(42px, 6.4vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  margin-top: 40px;
+  font-weight: 600;
+}
+
+.links a {
+  padding: 10px 0;
+}
+
+.links a:hover {
+  color: var(--mint);
+}
+
+.links .mail {
+  padding: 18px 28px;
+  background: var(--mint);
+  color: #0c2b1c;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.links .mail:hover {
+  background: var(--paper);
+  color: #0c2b1c;
+}

@@ -1,0 +1,45 @@
+.nexus {
+  padding-top: var(--band);
+  padding-bottom: var(--band);
+}
+
+.track {
+  --height: min(calc((100vw - var(--gutter) - var(--indent)) * 9 / 16), 84svh);
+  margin-top: clamp(32px, 4vw, 52px);
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.window {
+  position: sticky;
+  top: calc((100svh - var(--height)) / 2);
+  height: var(--height);
+  overflow: hidden;
+  background: #000;
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+}
+
+/* Recorrido de scroll durante el que la ventana permanece fija. */
+.runway {
+  height: 200svh;
+}
+
+@media (max-width: 860px) {
+  .track {
+    --height: calc(100vw - var(--gutter) - var(--indent));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    position: static;
+    overflow-y: auto;
+  }
+
+  .runway {
+    display: none;
+  }
+}

@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de César Pausin
 
-## Getting Started
+https://andres-portfolio-three.vercel.app
 
-First, run the development server:
+Next.js (App Router, todo prerenderizado), React, TypeScript y CSS Modules. Sin librerías de animación.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde está cada cosa
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Ruta | Qué hay |
+| --- | --- |
+| `content/site.ts` | Datos de contacto y trayectoria |
+| `app/globals.css` | Colores, tipografías y espaciado |
+| `sections/line/` | La línea que recorre la página: `path.ts` calcula el trazado y `Line.tsx` lo dibuja con el scroll |
+| `sections/projects/` | Una carpeta por proyecto |
+| `assets/capturas/` | Capturas de las webs. Las genera un script, no se editan a mano |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La línea se engancha a los elementos con `data-line="…"`. Si mueves una sección, se recalcula sola.
 
-## Learn More
+## Capturas automáticas
 
-To learn more about Next.js, take a look at the following resources:
+`.github/workflows/capturas.yml` visita las webs cada lunes y, si algo cambió, actualiza las capturas en `main`,
+lo que lanza un despliegue. Para hacerlo al momento: **Actions → Renovar capturas de proyectos → Run workflow**, o en local:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx playwright install chromium
+npm run capturas
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Si una web no responde, se conserva su captura anterior.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**CM LLC** entra en la rotación cuando tenga dominio: ponlo en `CM` dentro de `scripts/capturas.mjs` y pásalo como `url`
+en `sections/projects/cm-llc/CmLlc.tsx`.

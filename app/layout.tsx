@@ -1,54 +1,41 @@
-import { Roboto, Instrument_Serif, Syne, Space_Grotesk, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { site } from "@/content/site";
 import "./globals.css";
 
-const robotoSans = Roboto({
-  variable: "--font-roboto-sans",
-  subsets: ["latin"],
-  weight: ["400", "700"]
-})
+const display = localFont({
+  src: "../assets/fonts/familjen-grotesk-latin-wght-normal.woff2",
+  variable: "--font-familjen",
+  weight: "400 700",
+});
+const text = localFont({
+  src: "../assets/fonts/figtree-latin-wght-normal.woff2",
+  variable: "--font-figtree",
+  weight: "300 900",
+});
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400"
-})
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: { card: "summary_large_image" },
+};
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "700"]
-})
+export const viewport: Viewport = { themeColor: "#0a6a43" };
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400"
-})
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400"
-})
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${syne.variable} ${spaceGrotesk.variable} ${robotoSans.variable} ${inter.variable}`}>
-      <head>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
-      <body className="bg-[#0A0A0A] min-h-screen flex flex-col overflow-x-hidden">
-        {children}
-      </body>
+    <html lang="es" className={`${display.variable} ${text.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

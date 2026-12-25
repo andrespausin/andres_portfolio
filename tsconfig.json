@@ -34,8 +34,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    "shared/components/ui/bg/ColorBends.jsx"
+    "**/*.mts"
   ],
   "exclude": [
     "node_modules"

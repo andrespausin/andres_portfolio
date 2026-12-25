@@ -1,0 +1,11 @@
+.intro {
+  padding-top: clamp(110px, 12vw, 180px);
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+
+.title {
+  max-width: 11em;
+  font-size: clamp(38px, 5.2vw, 78px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}

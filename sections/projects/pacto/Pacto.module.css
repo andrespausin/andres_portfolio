@@ -1,0 +1,82 @@
+.pacto {
+  padding-top: var(--band);
+  padding-bottom: clamp(80px, 8vw, 120px);
+  border-top: 2px solid var(--ink);
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(64px, 14vw, 200px) minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.phone {
+  padding: clamp(16px, 3vw, 44px);
+  border: 3px solid var(--ink);
+  border-radius: clamp(22px, 3vw, 40px);
+  background: var(--paper);
+}
+
+.who {
+  font-weight: 600;
+}
+
+.amount {
+  margin-top: 2px;
+  font: 700 clamp(38px, 8.4vw, 124px) / 1 var(--display);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 18px;
+  margin-top: 20px;
+  background: var(--mist);
+}
+
+.bar div {
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: clamp(44px, 6vw, 80px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lock svg {
+  width: 46%;
+}
+
+.control {
+  max-width: 620px;
+  margin-top: 32px;
+}
+
+.control label {
+  display: block;
+  font-weight: 600;
+}
+
+.control input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.note {
+  margin-top: 4px;
+  color: #5b574f;
+  font-size: 16px;
+}

@@ -1,0 +1,82 @@
+.about {
+  padding-top: clamp(100px, 13vw, 190px);
+  padding-bottom: var(--band);
+  background: #e6f6ec;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px clamp(32px, 6vw, 96px);
+}
+
+.title {
+  color: var(--green-text);
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
+}
+
+.claim {
+  margin-top: 14px;
+  font: 700 clamp(38px, 4.9vw, 74px) / 0.98 var(--display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.story {
+  display: grid;
+  align-content: end;
+  gap: 18px;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.subtitle {
+  margin-top: clamp(64px, 7vw, 110px);
+  font-size: clamp(28px, 2.8vw, 40px);
+  letter-spacing: -0.03em;
+}
+
+.jobs {
+  margin-top: 28px;
+  list-style: none;
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 6px clamp(24px, 3vw, 48px);
+  padding: 26px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.stop {
+  top: 27px;
+}
+
+.period {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.company {
+  margin: 0;
+  font: 700 26px/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin-top: 4px;
+}
+
+.summary {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .intro,
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
