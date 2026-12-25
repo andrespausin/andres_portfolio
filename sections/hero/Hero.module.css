@@ -1,8 +1,33 @@
+/*
+ * Entrada (1,5 s): una pantalla pequeña se abre hasta llenar la ventana, el retrato sube, el
+ * titular sale línea a línea y la petición cruza por detrás. Es CSS para no esperar al JavaScript;
+ * solo la línea depende de él. Con movimiento reducido, todo aparece ya en su sitio.
+ */
 .field {
+  --out: cubic-bezier(0.05, 0.7, 0.1, 1);
+
   position: relative;
+  z-index: 1;
   overflow: hidden;
   background: var(--green);
   color: var(--paper);
+  animation: open 0.8s cubic-bezier(0.7, 0, 0.15, 1) backwards;
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(34svh 38% calc(100% - 66svh) 38% round 36px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 .header {
@@ -13,6 +38,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 18px var(--gutter);
+  animation: settle 0.6s 0.7s var(--out) backwards;
 }
 
 .header a {
@@ -60,18 +86,47 @@
   white-space: nowrap;
 }
 
+/* Cada línea sale de detrás de su propio borde. El relleno deja sitio a las letras que bajan. */
+.row {
+  display: block;
+  margin: -0.08em -0.06em -0.2em;
+  padding: 0.08em 0.06em 0.2em;
+  overflow: hidden;
+}
+
+.row > span {
+  display: block;
+  animation: row 0.85s 0.35s var(--out) backwards;
+}
+
+.row:nth-child(2) > span {
+  animation-delay: 0.43s;
+}
+
+.row:nth-child(3) > span {
+  animation-delay: 0.51s;
+}
+
+@keyframes row {
+  from {
+    transform: translateY(125%) rotate(3deg);
+  }
+}
+
 .lead {
   max-width: 29em;
   padding-right: 24px;
   font-size: clamp(18px, 1.5vw, 21px);
   font-weight: 500;
   text-wrap: pretty;
+  animation: settle 0.6s 0.8s var(--out) backwards;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  animation: settle 0.6s 0.9s var(--out) backwards;
 }
 
 .actions a {
@@ -112,12 +167,13 @@
 .portrait {
   width: 100%;
   height: auto;
-  animation: rise 0.9s cubic-bezier(0.05, 0.7, 0.1, 1);
+  animation: rise 1.05s 0.25s cubic-bezier(0.16, 1.12, 0.3, 1) backwards;
+  transform-origin: 50% 100%;
 }
 
 @keyframes rise {
   from {
-    transform: translateY(9%);
+    transform: translateY(62%) scale(0.94);
   }
 }
 
